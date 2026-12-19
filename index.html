@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b13">
+  <title>KRUSHIVERSE | Smart Farming</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🌱</div>
+      <div>
+        <h2>KRUSHI<span>VERSE</span></h2>
+        <small>SMART FARMING ECOSYSTEM</small>
+      </div>
+    </div>
+
+    <div class="farm-status">
+      <span class="live-dot"></span> FARM SYSTEM ONLINE
+    </div>
+
+    <nav>
+      <p class="nav-label">MAIN MENU</p>
+      <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+      <a href="#weather" class="nav-link">☁ Weather Intelligence</a>
+      <a href="#soil" class="nav-link">♧ Soil Intelligence</a>
+      <a href="#crops" class="nav-link">🌾 Crop Advisor</a>
+      <a href="#irrigation" class="nav-link">💧 Smart Irrigation</a>
+      <a href="#disease" class="nav-link">🧬 Crop Health</a>
+      <a href="#solar" class="nav-link">☀ Solar Energy</a>
+      <a href="#water" class="nav-link">◉ Water Management</a>
+
+      <p class="nav-label">FARM SETTINGS</p>
+      <a href="#farm-setup" class="nav-link">⚙ Farm Configuration</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="mini-profile">
+        <div class="avatar">F</div>
+        <div>
+          <strong id="sidebarFarmer">Farmer</strong>
+          <small id="sidebarVillage">Your farm</small>
+        </div>
+      </div>
+      <small class="version">KRUSHIVERSE v1.0 · DEMO</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">YOUR DIGITAL FARM COMMAND CENTRE</span>
+        <h1>Farmer Intelligence Dashboard</h1>
+        <p>Technology that understands your land.</p>
+      </div>
+      <div class="top-actions">
+        <button id="languageBtn" class="outline-btn">हिंदी</button>
+        <div class="online-status"><span class="live-dot"></span> Demo mode</div>
+      </div>
+    </header>
+
+    <section id="farm-setup" class="panel setup-panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PERSONALISE YOUR EXPERIENCE</span>
+          <h2>🌾 Your Farm Profile</h2>
+          <p>Recommendations depend on your farm's location and land area.</p>
+        </div>
+      </div>
+
+      <form id="farmForm" class="farm-form">
+        <label>Farmer name
+          <input id="farmerName" placeholder="Enter your name" required>
+        </label>
+        <label>Village / City
+          <input id="farmLocation" placeholder="e.g. Nagpur" required>
+        </label>
+        <label>Farm area
+          <input id="farmArea" type="number" min="0.1" step="0.1" value="2" required>
+        </label>
+        <label>Area unit
+          <select id="areaUnit">
+            <option value="acres">Acres</option>
+            <option value="hectares">Hectares</option>
+          </select>
+        </label>
+        <label>Soil type
+          <select id="soilType">
+            <option value="black">Black soil</option>
+            <option value="red">Red soil</option>
+            <option value="alluvial">Alluvial soil</option>
+            <option value="sandy">Sandy soil</option>
+            <option value="loamy">Loamy soil</option>
+          </select>
+        </label>
+        <label>Water source
+          <select id="waterSource">
+            <option value="borewell">Borewell</option>
+            <option value="well">Open well</option>
+            <option value="river">River / Canal</option>
+            <option value="rainwater">Rainwater harvesting</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <button class="primary-btn" type="submit">Save Farm Profile →</button>
+      </form>
+    </section>
+
+    <section id="dashboard" class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">REAL-TIME FARM OVERVIEW</span>
+          <h2>Farm at a Glance</h2>
+        </div>
+        <span class="demo-tag">SIMULATED SENSOR VALUES</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>🌡</span>
+          <small>Temperature</small>
+          <h2 id="temperature">--°C</h2>
+          <p>Local weather</p>
+        </article>
+        <article class="stat-card">
+          <span>💧</span>
+          <small>Soil Moisture</small>
+          <h2 id="moisture">--%</h2>
+          <p>Demo sensor</p>
+        </article>
+        <article class="stat-card">
+          <span>🧪</span>
+          <small>Soil pH</small>
+          <h2 id="phValue">--</h2>
+          <p>Demo sensor</p>
+        </article>
+        <article class="stat-card">
+          <span>☀</span>
+          <small>Solar Power</small>
+          <h2 id="solarPower">-- kW</h2>
+          <p>Demo estimate</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="weather" class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CLIMATE INTELLIGENCE</span>
+          <h2>☁ Weather Monitor</h2>
+          <p>Check actual weather forecasts for your selected location.</p>
+        </div>
+        <button class="primary-btn" id="weatherBtn">Update Weather ↗</button>
+      </div>
+
+      <div class="weather-layout">
+        <div class="weather-main">
+          <small id="weatherLocation">Location not selected</small>
+          <div class="weather-temp" id="weatherTemp">--°C</div>
+          <h3 id="weatherCondition">Waiting for weather data</h3>
+          <p id="weatherDescription">Save your farm location to begin.</p>
+        </div>
+        <div class="weather-details">
+          <div><span>💧 Humidity</span><strong id="humidity">--%</strong></div>
+          <div><span>🌧 Rain probability</span><strong id="rainChance">--%</strong></div>
+          <div><span>💨 Wind speed</span><strong id="windSpeed">-- km/h</strong></div>
+          <div><span>🌡 Feels like</span><strong id="feelsLike">--°C</strong></div>
+        </div>
+      </div>
+      <p id="weatherStatus" class="status-message"></p>
+      <div id="forecast" class="forecast-grid"></div>
+    </section>
+
+    <section id="soil" class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">UNDERGROUND INTELLIGENCE</span>
+          <h2>♧ Soil Health Laboratory</h2>
+          <p>Monitor soil properties and identify possible nutrient issues.</p>
+        </div>
+        <span class="demo-tag">DEMO SENSOR DATA</span>
+      </div>
+
+      <div class="soil-grid">
+        <div class="soil-metric">
+          <span>Soil pH</span>
+          <strong id="soilPh">6.8</strong>
+          <div class="meter"><div id="phMeter" style="width:68%"></div></div>
+          <small id="phAdvice">Near neutral</small>
+        </div>
+        <div class="soil-metric">
+          <span>Moisture</span>
+          <strong id="soilMoisture">42%</strong>
+          <div class="meter"><div id="moistureMeter" style="width:42%"></div></div>
+          <small id="moistureAdvice">Moderate moisture</small>
+        </div>
+        <div class="soil-metric">
+          <span>Soil temperature</span>
+          <strong id="soilTemp">27°C</strong>
+          <div class="meter"><div id="tempMeter" style="width:54%"></div></div>
+          <small>Demo sensor</small>
+        </div>
+      </div>
+
+      <h3 class="subheading">Nutrient indicators</h3>
+      <div class="nutrient-grid">
+        <div class="nutrient-card"><small>NITROGEN</small><strong id="nitrogen">65</strong><span>Demo index</span></div>
+        <div class="nutrient-card"><small>PHOSPHORUS</small><strong id="phosphorus">48</strong><span>Demo index</span></div>
+        <div class="nutrient-card"><small>POTASSIUM</small><strong id="potassium">72</strong><span>Demo index</span></div>
+      </div>
+      <p class="notice">⚠ These are illustrative values, not laboratory measurements. Actual nutrient recommendations require calibrated testing.</p>
+      <button class="outline-btn" id="refreshSensors">↻ Simulate New Sensor Readings</button>
+    </section>
+
+    <section id="crops" class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">INTELLIGENT CROP PLANNING</span>
+          <h2>🌾 Crop Recommendation Engine</h2>
+          <p>Compare crops with your soil, location and current season.</p>
+        </div>
+        <button class="primary-btn" id="recommendBtn">Analyse My Farm ↗</button>
+      </div>
+      <div id="cropResults" class="crop-grid">
+        <div class="empty-state">Save your farm profile and analyse your farm to see recommendations.</div>
+      </div>
+      <p class="notice">Crop suitability is preliminary. Planting windows and varieties must be checked against local agricultural advisories and market conditions.</p>
+    </section>
+
+    <section id="irrigation" class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PRECISION WATER TECHNOLOGY</span>
+          <h2>💧 Smart Irrigation Control</h2>
+          <p>Manage your farm's irrigation zones from one dashboard.</p>
+        </div>
+        <span class="demo-tag">SIMULATED CONTROLS</span>
+      </div>
+
+      <div class="irrigation-summary">
+        <div><small>Farm area</small><strong id="irrigationArea">2 acres</strong></div>
+        <div><small>Estimated water target</small><strong id="waterTarget">-- L/day</strong></div>
+        <div><small>Current system</small><strong>Solar powered</strong></div>
+      </div>
+
+      <div class="control-grid">
+        <article class="control-card">
+          <div class="control-icon">💧</div>
+          <h3>Drip Irrigation</h3>
+          <p>Deliver water close to plant roots.</p>
+          <div class="control-state" id="dripState">OFF</div>
+          <button class="toggle-btn" data-zone="drip">Turn ON</button>
+        </article>
+        <article class="control-card">
+          <div class="control-icon">🚿</div>
+          <h3>Sprinkler System</h3>
+          <p>Distribute water across crop areas.</p>
+          <div class="control-state" id="sprinklerState">OFF</div>
+          <button class="toggle-btn" data-zone="sprinkler">Turn ON</button>
+        </article>
+        <article class="control-card">
+          <div class="control-icon">🌫</div>
+          <h3>Fogger System</h3>
+          <p>Manage humidity in suitable protected growing areas.</p>
+          <div class="control-state" id="foggerState">OFF</div>
+          <button class="toggle-btn" data-zone="fogger">Turn ON</button>
+        </article>
+      </div>
+      <p class="notice">Demo controls only. No physical pump or valve is connected. Real automation needs a controller, relays, electrical protection and safety interlocks.</p>
+    </section>
+
+    <section id="disease" class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PLANT PROTECTION</span>
+          <h2>🧬 Crop Health Scanner</h2>
+          <p>Upload a crop photograph for a future disease-analysis workflow.</p>
+        </div>
+      </div>
+
+      <div class="upload-area">
+        <div class="upload-icon">📷</div>
+        <h3>Upload a crop leaf image</h3>
+        <p>Use a clear photograph in good lighting.</p>
+        <input type="file" id="cropImage" accept="image/*">
+        <img id="imagePreview" alt="Crop preview">
+        <button class="primary-btn" id="scanBtn">Analyse Crop Image</button>
+        <p id="scanResult" class="status-message">Image preview is available. AI diagnosis is not connected yet.</p>
+      </div>
+      <p class="notice">This demo does not diagnose infections. A real diagnosis requires a trained image-analysis model and should be verified by an agricultural expert.</p>
+    </section>
+
+    <section id="solar" class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CLEAN ENERGY ECOSYSTEM</span>
+          <h2>☀ Solar Power Centre</h2>
+          <p>Track estimated energy production and consumption.</p>
+        </div>
+      </div>
+      <div class="solar-grid">
+        <div class="solar-card">
+          <span>☀</span><small>Solar generation</small>
+          <h2 id="solarGeneration">2.4 kW</h2>
+        </div>
+        <div class="solar-card">
+          <span>🔋</span><small>Battery level</small>
+          <h2 id="batteryLevel">82%</h2>
+        </div>
+        <div class="solar-card">
+          <span>⚡</span><small>Energy consumption</small>
+          <h2 id="energyUsage">1.1 kW</h2>
+        </div>
+      </div>
+      <div class="energy-note">Solar values are illustrative. Connect a solar inverter or energy meter for actual readings.</div>
+    </section>
+
+    <section id="water" class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">WATER CONSERVATION</span>
+          <h2>◉ Water Management</h2>
+          <p>Estimate irrigation demand and monitor water availability.</p>
+        </div>
+      </div>
+      <div class="water-grid">
+        <div class="water-card">
+          <small>Daily water requirement</small>
+          <h2 id="dailyWater">-- L</h2>
+        </div>
+        <div class="water-card">
+          <small>Water source</small>
+          <h2 id="waterSourceDisplay">Borewell</h2>
+        </div>
+        <div class="water-card">
+          <small>Farm area</small>
+          <h2 id="waterArea">2 acres</h2>
+        </div>
+      </div>
+      <p class="notice">Water demand depends on crop, soil, growth stage, weather and irrigation efficiency. The displayed figure is a configurable demo estimate.</p>
+    </section>
+
+    <footer>
+      <div>🌱 KRUSHIVERSE</div>
+      <p>Smarter water. Healthier soil. Sustainable farming.</p>
+      <small>Hackathon prototype · Not a certified agricultural advisory system.</small>
+    </footer>
+
+
+<section class="smart-irrigation" id="smart-irrigation">
+
+  <div class="section-heading">
+    <span class="eyebrow">PRECISION WATER TECHNOLOGY</span>
+    <h2>AI-Based Smart Irrigation</h2>
+    <p>
+      Every drop matters. Let AI understand your soil,
+      weather and crop water requirements.
+    </p>
+  </div>
+
+  <div class="irrigation-grid">
+
+    <div class="irrigation-card">
+      <img src="soil-sensor.jpg" alt="Soil moisture sensor">
+      <h3>Soil Moisture Intelligence</h3>
+      <p>Monitor moisture levels across different farm zones.</p>
+      <div class="sensor-value">
+        <span id="soilMoisture">42%</span>
+        <small>Demo sensor reading</small>
+      </div>
+    </div>
+
+    <div class="irrigation-card">
+      <img src="drip-irrigation.jpg" alt="Drip irrigation">
+      <h3>AI Water Scheduler</h3>
+      <p>Calculate irrigation requirements using crop, soil and weather data.</p>
+      <button onclick="generateIrrigationPlan()">
+        Generate AI Plan
+      </button>
+      <p id="irrigationPlan">Waiting for analysis...</p>
+    </div>
+
+    <div class="irrigation-card">
+      <img src="farm-zones.jpg" alt="Farm irrigation zones">
+      <h3>Farm Zone Management</h3>
+      <p>Manage water independently for each field zone.</p>
+      <select id="farmZone">
+        <option value="Zone 1">Zone 1</option>
+        <option value="Zone 2">Zone 2</option>
+        <option value="Zone 3">Zone 3</option>
+      </select>
+      <p id="zoneStatus">Select a zone to monitor.</p>
+    </div>
+
+    <div class="irrigation-card">
+      <img src="solar-pump.jpg" alt="Solar irrigation pump">
+      <h3>Solar Water Management</h3>
+      <p>Coordinate irrigation with available solar power.</p>
+      <span class="solar-status">Solar integration planned</span>
+    </div>
+
+  </div>
+</section>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1057 @@
+
+:root {
+  --bg: #07140f;
+  --panel: #10241a;
+  --panel2: #142c20;
+  --border: rgba(174, 221, 184, .13);
+  --green: #9be66b;
+  --green2: #4fc477;
+  --text: #eff8ee;
+  --muted: #9aafa0;
+  --orange: #f5bd69;
+  --red: #ff7777;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 265px;
+  background: #091b12;
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 30px;
+}
+
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  background: #193b24;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.brand h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+}
+
+.brand h2 span {
+  color: var(--green);
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.farm-status {
+  background: #10291c;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--green);
+  margin-bottom: 30px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #5ae58c;
+  box-shadow: 0 0 10px #5ae58c;
+  margin-right: 6px;
+}
+
+.nav-label {
+  color: #718b78;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  padding: 0 10px;
+  margin-bottom: 12px;
+}
+
+.nav-link {
+  display: block;
+  text-decoration: none;
+  color: #a9bbae;
+  padding: 13px 12px;
+  border-radius: 9px;
+  margin-bottom: 5px;
+  font-size: 13px;
+  transition: .25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--green);
+  background: #173523;
+}
+
+.nav-label:not(:first-child) {
+  margin-top: 28px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.mini-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 5px;
+  border-top: 1px solid var(--border);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #2b5938;
+  color: white;
+}
+
+.mini-profile strong,
+.mini-profile small {
+  display: block;
+}
+
+.mini-profile strong {
+  font-size: 13px;
+}
+
+.mini-profile small,
+.version {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.version {
+  padding-left: 6px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  margin-left: 265px;
+  padding: 35px;
+  width: calc(100% - 265px);
+  max-width: 1800px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.topbar h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(25px, 3vw, 38px);
+  margin: 9px 0;
+}
+
+.topbar p,
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.online-status {
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 11px;
+  border-radius: 9px;
+}
+
+.panel,
+.dashboard-section {
+  margin-bottom: 25px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 26px;
+  border-radius: 17px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  margin: 7px 0;
+}
+
+.demo-tag {
+  color: var(--orange);
+  border: 1px solid #8c6334;
+  background: #332719;
+  padding: 8px 11px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  border-radius: 20px;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+  background: var(--green);
+  color: #102014;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  background: #b8f68e;
+  transform: translateY(-2px);
+}
+
+.outline-btn {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid #45684a;
+  padding: 11px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.outline-btn:hover {
+  background: #1a3825;
+}
+
+/* FARM PROFILE */
+
+.farm-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.farm-form label {
+  color: var(--muted);
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.farm-form input,
+.farm-form select {
+  background: #091b13;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  outline: none;
+  min-width: 0;
+}
+
+.farm-form input:focus,
+.farm-form select:focus {
+  border-color: var(--green);
+}
+
+.farm-form .primary-btn {
+  align-self: end;
+}
+
+/* DASHBOARD CARDS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  transition: .25s;
+}
+
+.stat-card:hover,
+.control-card:hover,
+.crop-card:hover {
+  transform: translateY(-4px);
+  border-color: #64975b;
+}
+
+.stat-card > span {
+  font-size: 24px;
+}
+
+.stat-card small,
+.stat-card p {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.stat-card h2 {
+  font-size: 28px;
+  margin-top: 7px;
+  font-family: 'Space Grotesk';
+}
+
+/* WEATHER */
+
+.weather-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.weather-main {
+  background: linear-gradient(130deg, #17452f, #17302c);
+  border-radius: 13px;
+  padding: 25px;
+}
+
+.weather-main small {
+  color: #c3e6c5;
+}
+
+.weather-temp {
+  font-size: 60px;
+  font-weight: 700;
+  font-family: 'Space Grotesk';
+  margin: 12px 0;
+}
+
+.weather-main p {
+  color: #c1d5c5;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.weather-details div {
+  background: #172d21;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px;
+}
+
+.weather-details span,
+.weather-details strong {
+  display: block;
+  font-size: 11px;
+}
+
+.weather-details span {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.weather-details strong {
+  font-size: 20px;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.forecast-day {
+  background: #172d21;
+  border-radius: 10px;
+  text-align: center;
+  padding: 15px 5px;
+  font-size: 11px;
+}
+
+.forecast-day strong {
+  display: block;
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.status-message {
+  color: var(--green);
+  font-size: 12px;
+  margin-top: 13px;
+}
+
+/* SOIL */
+
+.soil-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.soil-metric {
+  padding: 20px;
+  background: #172d21;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.soil-metric span,
+.soil-metric strong,
+.soil-metric small {
+  display: block;
+}
+
+.soil-metric span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.soil-metric strong {
+  font-size: 29px;
+  margin: 10px 0;
+}
+
+.soil-metric small {
+  color: var(--green);
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+.meter {
+  height: 7px;
+  background: #304638;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.meter div {
+  height: 100%;
+  background: var(--green2);
+  border-radius: 10px;
+  transition: width .4s;
+}
+
+.subheading {
+  font-size: 14px;
+  margin: 24px 0 14px;
+}
+
+.nutrient-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.nutrient-card {
+  background: #172d21;
+  padding: 17px;
+  border-radius: 10px;
+}
+
+.nutrient-card small,
+.nutrient-card strong,
+.nutrient-card span {
+  display: block;
+}
+
+.nutrient-card small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.nutrient-card strong {
+  font-size: 25px;
+  margin: 9px 0;
+}
+
+.nutrient-card span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* CROP CARDS */
+
+.crop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.crop-card {
+  background: #172d21;
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.crop-card h3 {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.crop-card p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.crop-score {
+  color: var(--green);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.suitable {
+  color: var(--green);
+}
+
+.caution {
+  color: var(--orange);
+}
+
+.empty-state {
+  padding: 30px;
+  background: #172d21;
+  border-radius: 10px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+/* IRRIGATION */
+
+.irrigation-summary,
+.solar-grid,
+.water-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.irrigation-summary > div,
+.solar-card,
+.water-card {
+  padding: 18px;
+  background: #172d21;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.irrigation-summary small,
+.irrigation-summary strong,
+.water-card small,
+.water-card h2 {
+  display: block;
+}
+
+.irrigation-summary small,
+.water-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.irrigation-summary strong {
+  margin-top: 9px;
+  font-size: 17px;
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.control-card {
+  background: #172d21;
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  transition: .25s;
+}
+
+.control-icon {
+  font-size: 30px;
+}
+
+.control-card h3 {
+  margin: 13px 0 8px;
+}
+
+.control-card p {
+  font-size: 11px;
+  color: var(--muted);
+  min-height: 36px;
+  line-height: 1.6;
+}
+
+.control-state {
+  color: var(--muted);
+  margin: 18px 0;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.control-state.on {
+  color: var(--green);
+}
+
+.toggle-btn {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #496d4e;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.toggle-btn.on {
+  background: #285b35;
+  color: white;
+}
+
+/* CROP SCANNER */
+
+.upload-area {
+  border: 1px dashed #547b5c;
+  background: #14291d;
+  border-radius: 13px;
+  padding: 30px;
+  text-align: center;
+}
+
+.upload-icon {
+  font-size: 38px;
+}
+
+.upload-area h3 {
+  margin: 10px 0;
+}
+
+.upload-area p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.upload-area input {
+  display: block;
+  margin: 15px auto;
+  max-width: 100%;
+}
+
+#imagePreview {
+  display: none;
+  max-width: 260px;
+  max-height: 220px;
+  object-fit: contain;
+  margin: 15px auto;
+  border-radius: 10px;
+}
+
+/* SOLAR AND WATER */
+
+.solar-card > span {
+  font-size: 26px;
+}
+
+.solar-card small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.solar-card h2,
+.water-card h2 {
+  font-size: 23px;
+  margin-top: 10px;
+}
+
+.water-card h2 {
+  color: var(--green);
+}
+
+.energy-note,
+.notice {
+  background: #342b1d;
+  color: #e7c48c;
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 17px 0;
+}
+
+/* FOOTER AND TOAST */
+
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 35px;
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer div {
+  color: var(--green);
+  font-weight: 800;
+}
+
+footer p {
+  font-size: 12px;
+  margin: 8px;
+}
+
+footer small {
+  font-size: 10px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #285b35;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .3s;
+  pointer-events: none;
+  z-index: 100;
+  font-size: 12px;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .main-content {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+    padding: 24px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .crop-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:760px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 15px;
+  }
+
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar nav {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .sidebar nav .nav-label {
+    display: none;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    margin: 0;
+    padding: 10px;
+  }
+
+  .sidebar-bottom,
+  .farm-status {
+    display: none;
+  }
+
+  .main-content {
+    width: 100%;
+    margin: 0;
+    padding: 17px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .top-actions {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .farm-form,
+  .weather-layout,
+  .soil-grid,
+  .control-grid,
+  .irrigation-summary,
+  .solar-grid,
+  .water-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid,
+  .crop-grid,
+  .nutrient-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .panel {
+    padding: 17px;
+  }
+}
+
+@media(max-width:430px) {
+  .stats-grid,
+  .crop-grid,
+  .nutrient-grid,
+  .weather-details {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    flex-direction: column;
+  }
+
+.smart-irrigation {
+  padding: 85px 5%;
+  background: #06150f;
+  color: #f3fff5;
+}
+
+.section-heading {
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  color: #91f56a;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: #a9bdb0;
+  line-height: 1.7;
+}
+
+.irrigation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.irrigation-card {
+  background: #10251a;
+  border: 1px solid #254632;
+  border-radius: 18px;
+  overflow: hidden;
+  padding-bottom: 22px;
+  transition: 0.3s;
+}
+
+.irrigation-card:hover {
+  transform: translateY(-7px);
+  border-color: #83ec65;
+}
+
+.irrigation-card img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+}
+
+.irrigation-card h3,
+.irrigation-card p,
+.irrigation-card button,
+.irrigation-card select,
+.irrigation-card .sensor-value,
+.solar-status {
+  margin-left: 18px;
+  margin-right: 18px;
+}
+
+.irrigation-card h3 {
+  margin-top: 20px;
+  font-size: 19px;
+}
+
+.irrigation-card p {
+  color: #a9bdb0;
+  line-height: 1.6;
+}
+
+.sensor-value {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sensor-value span {
+  font-size: 35px;
+  color: #91f56a;
+  font-weight: bold;
+}
+
+.sensor-value small {
+  color: #a9bdb0;
+}
+
+.irrigation-card button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #67c94e;
+  color: #07140c;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.irrigation-card select {
+  padding: 10px;
+  background: #071b11;
+  color: white;
+  border: 1px solid #45664d;
+  border-radius: 7px;
+}
+
+.solar-status {
+  display: inline-block;
+  color: #a4f47b;
+  font-size: 13px;
+}
+}
+@media(max-width: 1000px) {
+  .irrigation-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .irrigation-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* HERO BACKGROUND IMAGE */
+.hero {
+    background:
+        linear-gradient(
+            rgba(3, 20, 14, 0.65),
+            rgba(3, 20, 14, 0.75)
+        ),
+        url("images/farm-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
